@@ -97,4 +97,7 @@ source /usr/share/nvm/init-nvm.sh
 # Default editor
 export EDITOR=/usr/bin/vim
 
+# Add user-installed tools (including Claude) to PATH.
+export PATH="$HOME/.local/bin:$PATH"
+
 # Base configuration isnspired by https://www.youtube.com/watch?v=ud7YxC33Z3w
