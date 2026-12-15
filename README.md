@@ -8,6 +8,11 @@
 ### Wallpaper picker
 ![](screenshots/wallpaper_picker.jpg)
 
+# Documentation
+* [Manual setup](docs/setup.md) - steps needed after a fresh install on any system (palette, `gsettings`, cursor, icons)
+* [Fixes](docs/fixes.md) - recurring problems and their fixes (e.g. waybar window names and icons)
+* [Fedora](docs/fedora.md) - differences on Fedora (COPR, `pipx`, `cargo`, fonts, PATH)
+
 # Dependencies
 ### Hyprland
 ```
@@ -26,7 +31,7 @@ zsh fzf thefuck
 
 ### Theme
 ```
-papirus-icon-theme nerd-fonts breeze breeze-gtk nwg-look dracula
+papirus-icon-theme nerd-fonts breeze breeze-gtk nwg-look dracula qt6ct
 ```
 
 ### Pywal theming
@@ -66,7 +71,7 @@ bongocat
 
 ### Screenshot
 ```
-grim slurp satty
+grim slurp satty jq wl-clipboard
 ```
 
 

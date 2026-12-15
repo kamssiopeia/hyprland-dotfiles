@@ -82,17 +82,8 @@ alias dka='docker kill $(docker ps -q)'
 alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}" "$@"'
 alias dpsa='docker ps -a --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}" "$@"'
 
-# Secret aliases
-if [ -f "$HOME/.zsh_aliases" ]; then
-   source $HOME/.zsh_aliases
-fi
-
 # Shell integrations
 eval "$(fzf --zsh)"
-eval "$(thefuck --alias)"
-
-# NVM
-source /usr/share/nvm/init-nvm.sh
 
 # Default editor
 export EDITOR=/usr/bin/vim
@@ -100,4 +91,9 @@ export EDITOR=/usr/bin/vim
 # Add user-installed tools (including Claude) to PATH.
 export PATH="$HOME/.local/bin:$PATH"
 
-# Base configuration isnspired by https://www.youtube.com/watch?v=ud7YxC33Z3w
+# Base configuration inspired by https://www.youtube.com/watch?v=ud7YxC33Z3w
+
+# Local configurations, nvm & sdkman
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+[[ -f "$HOME/.zshrc.nvm" ]] && source "$HOME/.zshrc.nvm"
+[[ -f "$HOME/.zshrc.sdkman" ]] && source "$HOME/.zshrc.sdkman"

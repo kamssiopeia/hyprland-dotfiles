@@ -32,7 +32,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("keepassxc -platform xcb")
+    hl.exec_cmd("keepassxc")
     hl.exec_cmd("dropbox")
     hl.exec_cmd("copyq --start-server")
     hl.exec_cmd("solaar -w hide")
@@ -41,8 +41,10 @@ end)
 
 -- Env vars
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Breeze_Light")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("GTK_THEME", "dracula")
+hl.env("GTK_THEME", "Dracula")
+hl.env("PATH", os.getenv("HOME") .. "/.local/bin:" .. os.getenv("PATH"))
 
 -- Settings
 hl.config({

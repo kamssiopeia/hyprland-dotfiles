@@ -1,8 +1,11 @@
 \.git
 \.gitignore
 \.gitmodules
+\.idea
+\.gitignore
 
 ^/README.*
 .luarc.json
 
 screenshots
+^/docs$

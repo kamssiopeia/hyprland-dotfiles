@@ -33,10 +33,13 @@
   "hyprland/window": {
     "format": "{class}",
     "rewrite": {
-        "chrome-gemini.google.com__app-Default": "gemini",
-        "teams-for-linux": "teams",
-        "jetbrains-idea": "intellij",
-        "org.telegram.desktop": "telegram"
+      "chrome-gemini.google.com__app-Default": "Gemini",
+      "chrome-claude.ai__new-Default": "Claude",
+      "teams-for-linux": "Teams",
+      "com.github.IsmaelMartinez.teams_for_linux": "Teams",
+      "jetbrains-idea": "IntelliJ",
+      "org.telegram.desktop": "Telegram",
+      "chromium-browser": "Chromium"
     },
     "icon": true,
     "icon-size": 20
