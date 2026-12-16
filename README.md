@@ -16,7 +16,7 @@
 # Dependencies
 ### Hyprland
 ```
-hyprland hyprpaper hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-hyprland waybar rofi-lbonn-wayland-git swaync pipewire pavucontrol brightnessctl pamixer
+hyprland hyprpaper hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-hyprland waybar rofi-lbonn-wayland-git swaync pipewire pavucontrol brightnessctl pamixer playerctl file
 ```
 
 ### Network
