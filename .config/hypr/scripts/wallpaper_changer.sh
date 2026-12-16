@@ -7,13 +7,13 @@ if [ -z "$1" ]; then
     exit 1
 fi
 
-if ! test -f $wallpaper_path; then
+if ! test -f "$wallpaper_path"; then
     echo "File does not exist"
     exit 1
 fi
 
 echo "Validating wallpaper"
-case $(file -b $wallpaper_path | awk '{print $1}') in
+case $(file -b "$wallpaper_path" | awk '{print $1}') in
   'JPEG'*) ;;
   'PNG'*) ;;
   *)
@@ -27,8 +27,8 @@ if [ ! -d "${CACHE_DIR}" ] ; then
     mkdir -p "${CACHE_DIR}"
 fi
 
-echo "$wallpaper_path" > $CACHE_DIR/wallpaper
-echo "\$wallpaper = $wallpaper_path" > $CACHE_DIR/wallpaper-hyprland.conf
+echo "$wallpaper_path" > "$CACHE_DIR/wallpaper"
+echo "\$wallpaper = $wallpaper_path" > "$CACHE_DIR/wallpaper-hyprland.conf"
 
 echo "Loading and setting wallpaper"
 hyprctl hyprpaper preload "$wallpaper_path"

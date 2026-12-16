@@ -12,7 +12,7 @@ if [[ $selected_theme == "" ]]; then
     exit 1
 elif [[ $selected_theme == $CURR_WALL_ENTRY ]]; then
     wallpaper_path=$(cat $HOME/.cache/wallpaper_changer/wallpaper)
-    sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -g $wallpaper_path
+    sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -g "$wallpaper_path"
 else
-    sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -t $THEMES_DIR/$selected_theme
+    sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -t "$THEMES_DIR/$selected_theme"
 fi

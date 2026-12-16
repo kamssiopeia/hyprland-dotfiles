@@ -30,5 +30,5 @@ fi
 
 selected_wallpaper_path=$WALLPAPERS_DIR/$selected_wallpaper
 
-sh $HOME/.config/hypr/scripts/wallpaper_changer.sh $selected_wallpaper_path
-sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -g $selected_wallpaper_path
+sh $HOME/.config/hypr/scripts/wallpaper_changer.sh "$selected_wallpaper_path"
+sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -g "$selected_wallpaper_path"
