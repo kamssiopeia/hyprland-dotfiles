@@ -5,6 +5,11 @@ if (( $# == 0 )); then
     exit 1
 fi
 
+if ! command -v wal >/dev/null 2>&1; then
+    echo "wal (pywal16) is not installed"
+    exit 1
+fi
+
 echo "Generating color palette"
 while getopts g:t: flag
 do
@@ -14,8 +19,12 @@ do
     esac
 done
 
-echo "Generating telegram palette"
-walogram -s -B
+if command -v walogram >/dev/null 2>&1; then
+    echo "Generating telegram palette"
+    walogram -s -B
+else
+    echo "walogram not installed, skipping telegram palette"
+fi
 
 echo "Reloading kitty"
 killall -SIGUSR1 kitty 2>/dev/null || true
