@@ -22,7 +22,7 @@ satty_args=(
 
 if [[ $save_to_file == true ]]; then
   satty_args+=(
-    --output-filename "$SCREENSHOT_DIR/screenshot-$(date +%Y%m%d%H%m%S).png"
+    --output-filename "$SCREENSHOT_DIR/screenshot-$(date +%Y%m%d%H%M%S).png"
     --save-after-copy
   )
 fi
