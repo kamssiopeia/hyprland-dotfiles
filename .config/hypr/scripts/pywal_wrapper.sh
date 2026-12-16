@@ -18,10 +18,10 @@ echo "Generating telegram palette"
 walogram -s -B
 
 echo "Reloading kitty"
-killall -SIGUSR1 kitty
+killall -SIGUSR1 kitty 2>/dev/null || true
 
 echo "Reloading waybar"
-killall -SIGUSR2 waybar
+killall -SIGUSR2 waybar 2>/dev/null || true
 
 echo "Reloading swaync"
-swaync-client -rs
+swaync-client -rs || true
