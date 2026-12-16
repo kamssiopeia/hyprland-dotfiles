@@ -300,3 +300,19 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+
+-- Host specific config
+-- Loads hosts/${hostname}.lua, where ${hostname} is read from /etc/hostname.
+-- The file is optional and skipped when missing, so each machine can have its own overrides.
+local function load_host_config()
+    local hostname_file = io.open("/etc/hostname")
+    local hostname = hostname_file and hostname_file:read("*l") or ""
+    if hostname_file then hostname_file:close() end
+
+    local host_ok, host_err = pcall(require, "hosts/" .. hostname)
+    if not host_ok and not tostring(host_err):find("not found", 1, true) then
+        error(host_err)
+    end
+end
+
+load_host_config()
