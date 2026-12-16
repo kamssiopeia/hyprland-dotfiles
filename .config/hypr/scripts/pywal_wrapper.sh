@@ -9,7 +9,7 @@ echo "Generating color palette"
 while getopts g:t: flag
 do
     case "${flag}" in
-        g) wal -n -s --cols16 lighten --saturate 0.4 -i ${OPTARG};;
+        g) wal -n -s --cols16 lighten -i ${OPTARG};;
         t) wal -n -s --theme ${OPTARG};;
     esac
 done
