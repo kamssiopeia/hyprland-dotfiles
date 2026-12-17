@@ -13,6 +13,10 @@ case "$mode" in
     ;;
 esac
 
+if [[ -z $region ]]; then
+  exit 0
+fi
+
 satty_args=(
   --filename -
   --early-exit
