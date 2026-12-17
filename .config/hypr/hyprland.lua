@@ -1,4 +1,5 @@
 dofile(os.getenv("HOME") .. "/.cache/wal/colors-hyprland.lua")
+local functions = require("functions")
 
 local scripts = "~/.config/hypr/scripts"
 local active_opacity = 0.9
@@ -238,18 +239,10 @@ hl.bind(modifier .. " + backslash", hl.dsp.window.center()) -- [MOD + \] - Cente
 -- Maximize window
 hl.bind(modifier .. " + SHIFT + up", hl.dsp.window.fullscreen()) -- [MOD + SHIFT + ↑] - Fullscreen app
 
--- Focus monitor by its position on the desk, regardless of which monitors are connected
-local function focus_monitor(position)
-    local monitors = hl.get_monitors()
-    table.sort(monitors, function(a, b) return a.x < b.x end)
-
-    local index = ({ left = 1, middle = math.ceil(#monitors / 2), right = #monitors })[position]
-    hl.dispatch(hl.dsp.focus({ monitor = monitors[index].name }))
-end
-
-hl.bind(modifier .. " + SHIFT + A", function() focus_monitor("left") end)   -- [MOD + SHIFT + A] - Focus leftmost monitor
-hl.bind(modifier .. " + SHIFT + S", function() focus_monitor("middle") end) -- [MOD + SHIFT + S] - Focus middle monitor
-hl.bind(modifier .. " + SHIFT + D", function() focus_monitor("right") end)  -- [MOD + SHIFT + D] - Focus rightmost monitor
+-- Focus monitor
+hl.bind(modifier .. " + SHIFT + A", function() functions.focus_monitor("left") end) -- [MOD + SHIFT + A] - Focus leftmost monitor
+hl.bind(modifier .. " + SHIFT + S", function() functions.focus_monitor("middle") end) -- [MOD + SHIFT + S] - Focus middle monitor
+hl.bind(modifier .. " + SHIFT + D", function() functions.focus_monitor("right") end)  -- [MOD + SHIFT + D] - Focus rightmost monitor
 
 -- Laptop function keys
 -- Screen brightness
@@ -267,17 +260,4 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 
 -- Host specific config
--- Loads hosts/${hostname}.lua, where ${hostname} is read from /etc/hostname.
--- The file is optional and skipped when missing, so each machine can have its own overrides.
-local function load_host_config()
-    local hostname_file = io.open("/etc/hostname")
-    local hostname = hostname_file and hostname_file:read("*l") or ""
-    if hostname_file then hostname_file:close() end
-
-    local host_ok, host_err = pcall(require, "hosts/" .. hostname)
-    if not host_ok and not tostring(host_err):find("not found", 1, true) then
-        error(host_err)
-    end
-end
-
-load_host_config()
+functions.load_host_config()
