@@ -204,7 +204,7 @@ hl.bind(modifier .. " + A", hl.dsp.exec_cmd(scripts .. "/ai_assistant_webapp.sh"
 hl.bind(modifier .. " + Q", hl.dsp.window.close())                                               -- [MOD + Q] - Kill active
 hl.bind(modifier .. " + F", hl.dsp.window.float({ action = "toggle" }))                          -- [MOD + F] - Toggle float
 hl.bind(modifier .. " + J", hl.dsp.layout("togglesplit"))                                        -- [MOD + J] - Toggle split
-hl.bind(modifier .. " + CTRL + P", hl.dsp.exec_cmd(scripts .. "/waybar_reload.sh"))              -- [CTRL + MOD + P] - Reload waybar
+hl.bind(modifier .. " + CTRL + P", hl.dsp.exec_cmd(scripts .. "/waybar_reload.sh --hard"))       -- [CTRL + MOD + P] - Restart waybar
 hl.bind(modifier .. " + CTRL + code:48", hl.dsp.exec_cmd(scripts .. "/wallpaper_randomizer.sh")) -- [CTRL + MOD + '] - Randomize wallpaper
 hl.bind(modifier .. " + code:34", hl.dsp.exec_cmd("~/.config/rofi/wallpaper.sh"))                -- [MOD + [] - Wallpaper picker
 hl.bind(modifier .. " + code:35", hl.dsp.exec_cmd("~/.config/rofi/theme.sh"))                    -- [MOD + ]] - Theme picker

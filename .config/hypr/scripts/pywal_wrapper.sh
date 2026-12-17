@@ -31,7 +31,7 @@ echo "Reloading kitty"
 killall -SIGUSR1 kitty 2>/dev/null || true
 
 echo "Reloading waybar"
-killall -SIGUSR2 waybar 2>/dev/null || true
+bash "$HOME/.config/hypr/scripts/waybar_reload.sh"
 
 echo "Reloading swaync"
 swaync-client -rs || true
