@@ -26,7 +26,7 @@ network-manager network-manager-applet dnsutils dnsmasq
 
 ### Terminal
 ```
-zsh fzf thefuck
+zsh fzf
 ```
 
 ### Theme
