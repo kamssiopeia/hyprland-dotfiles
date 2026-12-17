@@ -249,10 +249,18 @@ hl.bind(modifier .. " + backslash", hl.dsp.window.center()) -- [MOD + \] - Cente
 -- Maximize window
 hl.bind(modifier .. " + SHIFT + up", hl.dsp.window.fullscreen()) -- [MOD + SHIFT + ↑] - Fullscreen app
 
--- Focus monitor
-hl.bind(modifier .. " + SHIFT + A", hl.dsp.focus({ monitor = monitor1 })) -- [MOD + SHIFT + A] - Focus 1st monitor
-hl.bind(modifier .. " + SHIFT + S", hl.dsp.focus({ monitor = monitor2 })) -- [MOD + SHIFT + S] - Focus 2nd monitor
-hl.bind(modifier .. " + SHIFT + D", hl.dsp.focus({ monitor = monitor3 })) -- [MOD + SHIFT + D] - Focus 3rd monitor
+-- Focus monitor by its position on the desk, regardless of which monitors are connected
+local function focus_monitor(position)
+    local monitors = hl.get_monitors()
+    table.sort(monitors, function(a, b) return a.x < b.x end)
+
+    local index = ({ left = 1, middle = math.ceil(#monitors / 2), right = #monitors })[position]
+    hl.dispatch(hl.dsp.focus({ monitor = monitors[index].name }))
+end
+
+hl.bind(modifier .. " + SHIFT + A", function() focus_monitor("left") end)   -- [MOD + SHIFT + A] - Focus leftmost monitor
+hl.bind(modifier .. " + SHIFT + S", function() focus_monitor("middle") end) -- [MOD + SHIFT + S] - Focus middle monitor
+hl.bind(modifier .. " + SHIFT + D", function() focus_monitor("right") end)  -- [MOD + SHIFT + D] - Focus rightmost monitor
 
 -- Laptop function keys
 -- Screen brightness
