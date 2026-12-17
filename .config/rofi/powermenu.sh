@@ -73,7 +73,7 @@ case ${chosen} in
 		run_cmd --reboot
         ;;
     $lock)
-		hyprlock
+		~/.config/hypr/scripts/lock.sh
         ;;
     $suspend)
 		run_cmd --suspend

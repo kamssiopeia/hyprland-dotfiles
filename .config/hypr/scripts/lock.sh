@@ -1,2 +1,2 @@
 #!/bin/bash
-hyprlock
+pidof hyprlock >/dev/null || hyprlock
