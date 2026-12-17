@@ -4,5 +4,6 @@ hl.window_rule({
     match = {
         class = "PanGPUI"
     },
-    stay_focused = true
+    float = true,
+    dim_around = true
 })
