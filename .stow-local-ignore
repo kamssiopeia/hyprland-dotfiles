@@ -9,3 +9,5 @@
 
 screenshots
 ^/docs$
+\.githooks
+^/\.shellcheckrc

@@ -1,3 +1,2 @@
 #!/bin/bash
-
-echo $(playerctl metadata --format '{{title}}  {{artist}}')
+playerctl metadata --format '{{title}}  {{artist}}'

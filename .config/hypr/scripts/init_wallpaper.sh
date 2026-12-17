@@ -1,16 +1,17 @@
 #!/bin/bash
-CACHED_WALLPAPER=$HOME/.cache/wallpaper_changer/wallpaper
+CACHED_WALLPAPER="$HOME/.cache/wallpaper_changer/wallpaper"
+SCRIPTS_DIR="$HOME/.config/hypr/scripts"
 
 sleep 4
 
 if [[ -e "${HOME}/.cache/wal/colors.json" && -f "$CACHED_WALLPAPER" ]]; then
     echo "Palette found, loading recent wallpaper"
 
-    recent_wallpaper_path=$(cat $CACHED_WALLPAPER)
+    recent_wallpaper_path=$(cat "$CACHED_WALLPAPER")
 
-    sh $HOME/.config/hypr/scripts/wallpaper_changer.sh "$recent_wallpaper_path"
+    bash "$SCRIPTS_DIR/wallpaper_changer.sh" "$recent_wallpaper_path"
 else
     echo "Palette not found, randomizing wallpaper"
 
-    sh $HOME/.config/hypr/scripts/wallpaper_randomizer.sh
+    bash "$SCRIPTS_DIR/wallpaper_randomizer.sh"
 fi

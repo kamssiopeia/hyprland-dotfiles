@@ -1,3 +1,4 @@
+#!/bin/bash
 rofi \
     -show drun \
-    -theme $HOME/.config/rofi/launcher/style
+    -theme "$HOME/.config/rofi/launcher/style"

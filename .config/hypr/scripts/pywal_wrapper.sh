@@ -16,6 +16,7 @@ do
     case "${flag}" in
         g) wal -n -s --cols16 lighten -i "${OPTARG}";;
         t) wal -n -s --theme "${OPTARG}";;
+        *) exit 1;;
     esac
 done
 

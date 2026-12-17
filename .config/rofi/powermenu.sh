@@ -1,8 +1,9 @@
+#!/bin/bash
 # Theme path
 theme="$HOME/.config/rofi/powermenu/style"
 
 # CMDs
-uptime="`uptime -p | sed -e 's/up //g'`"
+uptime="$(uptime -p | sed -e 's/up //g')"
 
 # Options
 shutdown=''
@@ -18,7 +19,7 @@ rofi_cmd() {
 	rofi -dmenu \
 		-p "Uptime: $uptime" \
 		-mesg "Uptime: $uptime" \
-		-theme $theme
+		-theme "$theme"
 }
 
 # Confirmation CMD
@@ -31,7 +32,7 @@ confirm_cmd() {
 		-dmenu \
 		-p 'Confirmation' \
 		-mesg 'Are you Sure?' \
-		-theme $theme
+		-theme "$theme"
 }
 
 # Ask for confirmation
@@ -66,19 +67,19 @@ run_cmd() {
 # Actions
 chosen="$(run_rofi)"
 case ${chosen} in
-    $shutdown)
+    "$shutdown")
 		run_cmd --shutdown
         ;;
-    $reboot)
+    "$reboot")
 		run_cmd --reboot
         ;;
-    $lock)
+    "$lock")
 		~/.config/hypr/scripts/lock.sh
         ;;
-    $suspend)
+    "$suspend")
 		run_cmd --suspend
         ;;
-    $logout)
+    "$logout")
 		run_cmd --logout
         ;;
 esac
