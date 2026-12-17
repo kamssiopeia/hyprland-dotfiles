@@ -36,12 +36,13 @@ papirus-icon-theme nerd-fonts breeze breeze-gtk nwg-look dracula qt6ct
 
 ### Pywal theming
 ```
-python-pywal16 walogram-git
+python-pywal16 walogram-git imagemagick
 ```
+`imagemagick` is used by the wallpaper picker to generate thumbnails.
 
 ### Apps
 ```
-kitty nemo nemo-fileroller keepassxc code gnome-font-viewer yazi
+kitty nemo nemo-fileroller keepassxc code gnome-font-viewer yazi chromium copyq dropbox
 ```
 
 ### Programming
@@ -61,8 +62,9 @@ solaar
 
 ### Dotfiles management
 ```
-stow
+stow shellcheck
 ```
+`shellcheck` is only needed for development, it is used by the pre-commit hook.
 
 ### Misc
 ```
