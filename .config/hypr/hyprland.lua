@@ -146,14 +146,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "ai-assistant-webapp-windowrules",
-    match = {
-        initial_title = "^(gemini\\.google\\.com_/app)$"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
     name = "pavucontrol-windowrules",
     match = {
         title = "^(pavucontrol)$"
@@ -178,52 +170,28 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "kitty-windowrules",
-    match = {
-        class = "^(kitty)$"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
-    name = "code-windowrules",
-    match = {
-        class = "code-oss"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
-    name = "nemo-windowrules",
-    match = {
-        class = "nemo"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
-    name = "telegram-windowrules",
-    match = {
-        class = "org.telegram.desktop"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
-    name = "chromium-open-files-windowrules",
-    match = {
-        class = "^(Open Files)$"
-    },
-    opacity = default_opacity
-})
-
-hl.window_rule({
     name = "jetbrains-toolbox-windowrules",
     match = {
         class = "jetbrains-toolbox"
     },
     fullscreen = true
 })
+
+-- Windows with opacity rules
+for _, window in ipairs({
+    { name = "ai-assistant-webapp", match = { initial_title = "^(gemini\\.google\\.com_/app)$" } },
+    { name = "kitty", match = { class = "^(kitty)$" } },
+    { name = "code", match = { class = "code-oss" } },
+    { name = "nemo", match = { class = "nemo" } },
+    { name = "telegram", match = { class = "org.telegram.desktop" } },
+    { name = "chromium-open-files", match = { class = "^(Open Files)$" } },
+}) do
+    hl.window_rule({
+        name = window.name .. "-transparent-windowrules",
+        match = window.match,
+        opacity = default_opacity
+    })
+end
 
 -- Keybinds - Use wev to find keycodes
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd(terminal))                                             -- [CTRL + ALT + T] - Open terminal
