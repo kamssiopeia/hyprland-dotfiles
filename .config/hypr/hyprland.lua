@@ -169,7 +169,7 @@ hl.window_rule({
 
 -- Windows with opacity rules
 for _, window in ipairs({
-    { name = "ai-assistant-webapp", match = { initial_title = "^(gemini\\.google\\.com_/app)$" } },
+    { name = "ai-assistant-webapp", match = { initial_title = "^(claude\\.ai_/new)$" } },
     { name = "kitty", match = { class = "^(kitty)$" } },
     { name = "code", match = { class = "code-oss" } },
     { name = "nemo", match = { class = "nemo" } },
