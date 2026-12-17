@@ -1,3 +1,5 @@
+# Base configuration inspired by https://www.youtube.com/watch?v=ud7YxC33Z3w
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -57,15 +59,9 @@ bindkey  "^[[F" end-of-line # [End] - Go to end of line
 HISTSIZE=10000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory # Appends history instead of overwriting
-setopt sharehistory # Shares history between sessions
+setopt sharehistory # Shares history between sessions (also appends to the history file immediately)
 setopt hist_ignore_space # Add space before command to prevent command to being saved in history
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
-setopt hist_expire_dups_first
+setopt hist_ignore_all_dups # Removes older duplicates of a command, so history never contains duplicates
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # Makes autocomplete case insensitive
@@ -86,12 +82,10 @@ alias dpsa='docker ps -a --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Na
 eval "$(fzf --zsh)"
 
 # Default editor
-export EDITOR=/usr/bin/vim
+export EDITOR=vim
 
 # Add user-installed tools (including Claude) to PATH.
 export PATH="$HOME/.local/bin:$PATH"
-
-# Base configuration inspired by https://www.youtube.com/watch?v=ud7YxC33Z3w
 
 # Local configurations, nvm & sdkman
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
