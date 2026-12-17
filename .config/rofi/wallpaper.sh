@@ -1,34 +1,38 @@
 #!/bin/bash
 CACHE_DIR=$HOME/.cache/rofi_wallpaper_picker
 WALLPAPERS_DIR=$HOME/Wallpapers
+SCRIPTS_DIR=$HOME/.config/hypr/scripts
 
 rofi_cmd() {
 	rofi -dmenu \
 		-i \
 		-p "Select wallpaper to change" \
-		-theme $HOME/.config/rofi/wallpaper/style
+		-theme "$HOME/.config/rofi/wallpaper/style"
 }
 
-if [ ! -d "${CACHE_DIR}" ] ; then
-    mkdir -p "${CACHE_DIR}"
-fi
+mkdir -p "$CACHE_DIR"
 
-for wallpaper in "$WALLPAPERS_DIR"/*.{jpg,jpeg,png}; do
-    if [ -f "$wallpaper" ]; then
-        wallpaper_name=$(basename "$wallpaper")
-        if [ ! -f "${CACHE_DIR}/${wallpaper_name}" ] ; then
-            magick "$wallpaper" -thumbnail '320x180>' "${CACHE_DIR}/${wallpaper_name}"
+list_wallpapers() {
+    while IFS= read -r -d '' wallpaper; do
+        relative_path=${wallpaper#"$WALLPAPERS_DIR"/}
+        thumbnail="$CACHE_DIR/$relative_path"
+
+        if [[ ! -f $thumbnail || $wallpaper -nt $thumbnail ]]; then
+            mkdir -p "$(dirname "$thumbnail")"
+            magick "$wallpaper" -thumbnail '320x180>' "$thumbnail"
         fi
-    fi
-done
 
-selected_wallpaper=$(find "${WALLPAPERS_DIR}" -type f -printf "%P\n" | sort | while read -r A ; do echo -en "$A\x00icon\x1f""${CACHE_DIR}"/"$A\n" ; done | rofi_cmd)
+        printf '%s\0icon\x1f%s\n' "$relative_path" "$thumbnail"
+    done < <(find "$WALLPAPERS_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0 | sort -z)
+}
 
-if [[ $selected_wallpaper == "" ]]; then
+selected_wallpaper=$(list_wallpapers | rofi_cmd)
+
+if [[ -z $selected_wallpaper ]]; then
     exit 1
 fi
 
 selected_wallpaper_path=$WALLPAPERS_DIR/$selected_wallpaper
 
-sh $HOME/.config/hypr/scripts/wallpaper_changer.sh "$selected_wallpaper_path"
-sh $HOME/.config/hypr/scripts/pywal_wrapper.sh -g "$selected_wallpaper_path"
+bash "$SCRIPTS_DIR/wallpaper_changer.sh" "$selected_wallpaper_path" || exit 1
+bash "$SCRIPTS_DIR/pywal_wrapper.sh" -g "$selected_wallpaper_path"
