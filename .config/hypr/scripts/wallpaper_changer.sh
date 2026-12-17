@@ -31,5 +31,4 @@ echo "$wallpaper_path" > "$CACHE_DIR/wallpaper"
 echo "\$wallpaper = $wallpaper_path" > "$CACHE_DIR/wallpaper-hyprland.conf"
 
 echo "Loading and setting wallpaper"
-hyprctl hyprpaper preload "$wallpaper_path"
 hyprctl hyprpaper wallpaper ",$wallpaper_path"
